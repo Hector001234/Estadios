@@ -1,0 +1,743 @@
+:root {
+  --toluca-red: #cc001f;
+  --toluca-red-dark: #990016;
+  --toluca-dark: #111318;
+  --vip-gold: #eab308;
+  --vip-gold-light: #facc15;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+  background: #0c101b;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.overlay-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==================== TOP HUD ==================== */
+.top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  gap: 16px;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.toluca-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ef233c 0%, var(--toluca-red) 65%, #7f0012 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--toluca-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-text strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+
+.brand-text span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: #0f172a;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+}
+
+.pill-ghost {
+  background: rgba(15, 23, 42, 0.62);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.pill-ghost:hover {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.pill-vip-shortcut {
+  background: linear-gradient(135deg, #1f171a 0%, #111318 100%);
+  color: var(--vip-gold-light);
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.pill-vip-shortcut:hover {
+  background: linear-gradient(135deg, #2d1f24 0%, #181a22 100%);
+}
+
+/* ==================== TIME SLIDER ==================== */
+.time-slider-pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+}
+
+.time-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background 0.25s ease;
+}
+
+.time-icon-badge.day {
+  background: #16a34a;
+}
+
+.time-icon-badge.sunset {
+  background: #ea580c;
+}
+
+.time-icon-badge.night {
+  background: #1e293b;
+}
+
+.time-range {
+  width: 150px;
+  accent-color: var(--toluca-red);
+  cursor: pointer;
+}
+
+.time-readout {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 66px;
+  text-align: right;
+}
+
+/* ==================== HINT BANNER ==================== */
+.hint-banner {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-dot.available {
+  background: var(--toluca-red);
+}
+
+.legend-dot.occupied {
+  background: #64748b;
+}
+
+.hint-sep {
+  opacity: 0.4;
+}
+
+/* ==================== FLOATING CURSOR TOOLTIP ==================== */
+.cursor-tooltip {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  min-width: 220px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24);
+  animation: fadeUp 0.12s ease-out;
+}
+
+.tooltip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.tooltip-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.tooltip-status {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tooltip-status.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tooltip-status.busy {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tooltip-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.tooltip-price {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--toluca-red);
+}
+
+/* ==================== BOTTOM TICKET & VIP STAGE ==================== */
+.bottom-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 24px;
+  pointer-events: none;
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottom-stage.compact {
+  gap: 8px;
+}
+
+.pov-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.pov-badge.gold-badge {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: var(--vip-gold-light);
+}
+
+.ticket-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.ticket-card.light {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.ticket-card.vip-dark {
+  background: linear-gradient(145deg, rgba(24, 18, 22, 0.96) 0%, rgba(12, 14, 22, 0.98) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.ticket-main {
+  padding: 20px 24px 16px;
+}
+
+.ticket-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ticket-stadium {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.ticket-zone {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.ticket-price-block {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ticket-price-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.ticket-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.ticket-price-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(250, 204, 21, 0.72);
+}
+
+.gold-text {
+  color: var(--vip-gold-light) !important;
+}
+
+.gold-muted {
+  color: rgba(250, 204, 21, 0.65) !important;
+}
+
+.white-text {
+  color: #ffffff !important;
+}
+
+.ticket-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1.5px dashed #e2e8f0;
+}
+
+.ticket-meta-row.dark-meta {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+}
+
+.meta-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.meta-barcode {
+  margin-left: auto;
+  opacity: 0.9;
+}
+
+.vip-perks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.perk-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.perk-check {
+  color: var(--vip-gold-light);
+  flex-shrink: 0;
+}
+
+.ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px 18px;
+  background: rgba(248, 250, 252, 0.8);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.vip-dark .ticket-actions {
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-primary {
+  background: var(--toluca-red);
+  color: #ffffff;
+  flex: 1.1;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #111827;
+  flex: 1.1;
+  box-shadow: 0 8px 20px rgba(234, 179, 8, 0.28);
+}
+
+.btn-dark-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+/* ==================== PALCO LEVEL SWITCHER ==================== */
+.palco-level-switcher {
+  pointer-events: auto;
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  gap: 6px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.level-btn span {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.level-btn.active {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #0f172a;
+}
+
+.palco-subhint {
+  font-size: 12.5px;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.72);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+/* ==================== CONFIRMATION MODAL ==================== */
+.modal-backdrop {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 80;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 26px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.22s ease-out;
+}
+
+.modal-card.vip-dark {
+  background: linear-gradient(145deg, #1b161a 0%, #0d1018 100%);
+  color: #ffffff;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(148, 163, 184, 0.18);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+}
+
+.modal-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.modal-icon.vip {
+  background: rgba(250, 204, 21, 0.18);
+  color: var(--vip-gold-light);
+}
+
+.modal-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.modal-card.vip-dark .modal-subtitle {
+  color: #94a3b8;
+}
+
+.modal-details-box {
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.modal-details-box > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.modal-details-box span {
+  color: #64748b;
+}
+
+.modal-card.vip-dark .modal-details-box span {
+  color: #94a3b8;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .top-hud {
+    padding: 12px 14px;
+  }
+  .time-range {
+    width: 90px;
+  }
+  .ticket-actions {
+    flex-wrap: wrap;
+  }
+  .vip-perks-grid {
+    grid-template-columns: 1fr;
+  }
+  .meta-barcode {
+    display: none;
+  }
+}

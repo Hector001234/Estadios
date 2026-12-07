@@ -1,0 +1,19 @@
+# Dependencies & builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Media / large binaries
+*.mp4
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
